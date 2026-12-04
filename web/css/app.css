@@ -99,6 +99,8 @@ svg.anel { width: auto; height: auto; }
 .leitor-topo .titulo { flex: 1; text-align: center; font-family: var(--fonte); font-weight: 600; font-size: 17px; }
 .leitor-topo .titulo small { display: block; font-family: var(--sans); font-weight: 400; font-size: 11.5px; color: var(--suave); }
 .leitor-topo .icone-btn.on { color: var(--acento); }
+.btn-ver { padding: 6px 11px; border-radius: 999px; background: var(--acento-fraco); color: var(--acento); font-size: 12px; font-weight: 700; letter-spacing: .04em; flex: none; }
+.btn-ver:active { transform: scale(.96); }
 .texto { padding: 6px 22px 30px; font-family: var(--fonte); font-size: var(--fs); line-height: var(--lh); max-width: 760px; margin: 0 auto; }
 .cap-cabeca { text-align: center; margin: 22px 0 18px; }
 .cap-cabeca .livro-nome { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--suave); font-family: var(--sans); }
@@ -111,7 +113,7 @@ svg.anel { width: auto; height: auto; }
 .v { margin: 0 0 .35em; padding: 2px 6px; margin-left: -6px; margin-right: -6px; border-radius: 8px; transition: background .2s; position: relative; }
 .v sup { font-family: var(--sans); font-size: .55em; font-weight: 700; color: var(--acento); margin-right: 4px; vertical-align: .55em; }
 .v.fav { background: color-mix(in srgb, var(--acento) 15%, transparent); }
-.v.sel { background: color-mix(in srgb, var(--acento) 30%, transparent); }
+.v.sel, .v.foco { background: color-mix(in srgb, var(--acento) 30%, transparent); }
 .v .nota-ic { display: inline-block; vertical-align: -2px; margin-left: 4px; color: var(--acento); }
 .v .nota-ic svg { width: 15px; height: 15px; }
 .v.parou::before { content: ''; position: absolute; left: -16px; top: 6px; width: 8px; height: 22px; background: var(--acento);
@@ -138,8 +140,8 @@ svg.anel { width: auto; height: auto; }
   border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,.22); padding: 14px 12px 12px; animation: sobe .22s ease; }
 @keyframes sobe { from { transform: translateY(16px); opacity: 0; } }
 .folha .ref { font-family: var(--fonte); font-weight: 600; text-align: center; margin-bottom: 10px; font-size: 15px; }
-.folha .botoes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
-.folha .botoes button { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11.5px; padding: 8px 2px;
+.folha .botoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.folha .botoes button { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11.5px; padding: 8px 4px;
   border-radius: 12px; color: var(--texto); }
 .folha .botoes button:active { background: var(--acento-fraco); }
 .folha .botoes svg { color: var(--acento); }
@@ -164,6 +166,23 @@ svg.anel { width: auto; height: auto; }
 .chip.ativo { border-color: var(--acento); box-shadow: 0 0 0 2px var(--fundo) inset; }
 .duas { display: flex; gap: 10px; }
 .duas > * { flex: 1; }
+.ver-item { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 8px; background: var(--superficie);
+  border-radius: 14px; text-align: left; box-shadow: var(--sombra); border: 1.5px solid transparent; }
+.ver-item.ativa { border-color: var(--acento); }
+.ver-badge { min-width: 56px; padding: 5px 8px; border-radius: 10px; background: var(--acento-fraco); color: var(--acento);
+  font-weight: 700; font-size: 12px; text-align: center; flex: none; letter-spacing: .03em; }
+.ver-item.ativa .ver-badge { background: var(--acento); color: var(--acento-texto); }
+.ver-item > span:nth-child(2) { flex: 1; min-width: 0; }
+.ver-item b { display: block; font-size: 14.5px; font-weight: 600; }
+.ver-item small { display: block; font-size: 12px; color: var(--suave); margin-top: 2px; }
+.cmp-card { background: var(--superficie); border-radius: 14px; padding: 13px 14px; margin-bottom: 10px; box-shadow: var(--sombra); }
+.cmp-topo { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.cmp-topo .ver-badge { min-width: 48px; padding: 3px 7px; font-size: 11px; }
+.cmp-topo b { font-size: 13px; flex: 1; color: var(--suave); font-weight: 500; }
+.cmp-topo button { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: var(--acento); }
+.cmp-topo button svg { width: 17px; height: 17px; }
+.cmp-txt { font-family: var(--fonte); font-size: 16.5px; line-height: 1.6; margin: 0; }
+.cmp-txt.omit { font-style: italic; color: var(--suave); font-size: 14px; font-family: var(--sans); }
 
 /* ---------- plano ---------- */
 .mes { margin: 18px 20px 6px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--suave); font-weight: 600; }

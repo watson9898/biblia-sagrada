@@ -46,6 +46,22 @@ const txt = sel => ev(`(document.querySelector(${JSON.stringify(sel)})||{}).inne
   confere('Gn 1:1 correto', (await txt('.v[data-v="1"]')) === '1No princípio, Deus criou os céus e a terra.', await txt('.v[data-v="1"]'));
   confere('Resumo do capítulo presente', (await txt('.resumo')).length > 20);
 
+  // seletor de traduções e comparação
+  confere('9 traduções disponíveis (3 PT + 6 EN)', await ev(`VERSOES.length === 9 && VERSOES.filter(v=>v.idioma==='pt').length === 3 && VERSOES.filter(v=>v.idioma==='en').length === 6`));
+  await click('#btnVer'); await sleep(200);
+  confere('Modal de traduções lista 9 opções', await ev(`document.querySelectorAll('.ver-item').length`) === 9);
+  await click('.ver-item[data-vid="kjv"]'); await sleep(500); await shot('04b_genesis1_kjv');
+  confere('KJV Gn 1:1 intacto', (await txt('.v[data-v="1"]')).includes('In the beginning God created the heaven and the earth.'), await txt('.v[data-v="1"]'));
+  await click('.v[data-v="1"]'); await click('#aCmp'); await sleep(1200); await shot('04c_comparar_gn1_1');
+  confere('Comparar mostra 9 traduções para Gn 1:1', await ev(`document.querySelectorAll('.cmp-card').length`) === 9);
+  await click('[data-cf="pt"]'); await sleep(100);
+  confere('Filtro Português mostra 3 traduções', await ev(`document.querySelectorAll('.cmp-card').length`) === 3);
+  await click('[data-cf="en"]'); await sleep(100);
+  confere('Filtro Inglês mostra 6 traduções', await ev(`document.querySelectorAll('.cmp-card').length`) === 6);
+  await click('[data-cf="todas"]'); await sleep(100);
+  await click('[data-cler="almeida"]'); await sleep(500);
+  confere('Voltar para Almeida pelo Comparar funciona', (await txt('#btnVer')) === 'Almeida');
+
   // seleção, favorito, nota, publicar
   await click('.v[data-v="1"]'); await click('.v[data-v="2"]'); await sleep(150); await shot('05_selecao');
   confere('Folha de ações com referência Gênesis 1:1-2', (await txt('#acoes .ref')) === 'Gênesis 1:1-2', await txt('#acoes .ref'));

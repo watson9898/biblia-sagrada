@@ -1,5 +1,5 @@
 // Cache do app: abre rapido e funciona 100% sem internet (Android, iPhone e computador).
-const VERSION = 'biblia-v1';
+const VERSION = 'biblia-v2';
 const SHELL = [
   './',
   'index.html',
@@ -26,6 +26,7 @@ const SHELL = [
   'data/indice.js',
   'data/plano.js',
   'data/conforto.js',
+  'data/versoes.js',
   'data/arc.js'
 ];
 const LIVROS = Array.from({ length: 66 }, (_, i) => `data/l${String(i + 1).padStart(2, '0')}.js`);

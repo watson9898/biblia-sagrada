@@ -28,7 +28,8 @@
     livro: '<svg viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/></svg>',
     aa: '<svg viewBox="0 0 24 24"><path d="M3 18l5-12 5 12M4.8 14h6.4M14 18l3.5-8 3.5 8M15.2 15.5h4.6"/></svg>',
     sino: '<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg>',
-    lupa: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>'
+    lupa: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
+    comparar: '<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h16M17 9l3 3-3 3"/></svg>'
   };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   // texto puro para copiar, compartilhar e imagens: versalete vira MAIÚSCULAS, como no impresso
@@ -70,7 +71,7 @@
     { id: 'sans', nome: 'Sem serifa', css: "system-ui, 'Segoe UI', Roboto, sans-serif" }
   ];
   const cfgPadrao = { fundo: 'pergaminho', acento: '#B08A3E', textoCor: 'auto', fs: 19, lh: 1.75, fonte: 'literata',
-    palavras: true, silencio: true, planoModo: 'calendario', planoInicio: null };
+    palavras: true, silencio: true, planoModo: 'calendario', planoInicio: null, versao: 'almeida' };
   let cfg = Object.assign({}, cfgPadrao, loja.get('config', {}));
   function salvarCfg() { loja.set('config', cfg); }
 
@@ -102,14 +103,28 @@
     favs() { loja.set('favs', favs); }, notas() { loja.set('notas', notas); }, marcadores() { loja.set('marcadores', marcadores); }
   };
 
-  // ------------------------------------------------------------------ carregamento dos livros
+  // ------------------------------------------------------------------ carregamento dos livros e versões
+  const LISTA_VERSOES = window.VERSOES || [{ id: 'almeida', sigla: 'Almeida', nome: 'Almeida Revista e Corrigida (1914)', idioma: 'pt', padrao: true }];
+  function versaoObj(id = cfg.versao) { return LISTA_VERSOES.find(v => v.id === id) || LISTA_VERSOES[0]; }
+  const LIVROS_V = {};
   window.__livro = (i, dados) => { LIVROS[i] = dados; };
+  window.__livroV = (ver, i, dados) => { (LIVROS_V[ver] || (LIVROS_V[ver] = {}))[i] = dados; };
   function carregar(i) {
     if (LIVROS[i]) return Promise.resolve(LIVROS[i]);
     return new Promise((ok, erro) => {
       const s = document.createElement('script');
       s.src = `data/l${String(i + 1).padStart(2, '0')}.js`;
       s.onload = () => ok(LIVROS[i]); s.onerror = erro;
+      document.head.appendChild(s);
+    });
+  }
+  function carregarVersao(ver, i) {
+    if (!ver || ver === 'almeida') return carregar(i);
+    if (LIVROS_V[ver] && LIVROS_V[ver][i]) return Promise.resolve(LIVROS_V[ver][i]);
+    return new Promise((ok, erro) => {
+      const s = document.createElement('script');
+      s.src = `data/v/${ver}/l${String(i + 1).padStart(2, '0')}.js`;
+      s.onload = () => ok(LIVROS_V[ver][i]); s.onerror = erro;
       document.head.appendChild(s);
     });
   }
@@ -267,29 +282,37 @@
     }
     return h;
   }
-  function chaveV(b, c, v, trad) { return (trad === 'arc' ? 'arc:' : '') + b + ':' + c + ':' + v; }
+  function chaveV(b, c, v, trad) { return (trad && trad !== 'almeida' ? trad + ':' : '') + b + ':' + c + ':' + v; }
   function temNota(k) { return Object.values(notas).some(n => n.chaves && n.chaves.includes(k)); }
-  function versoHtml(b, c, v, t, trad) {
+  function versoHtml(b, c, v, t, trad, escapar) {
     const k = chaveV(b, c, v, trad);
-    return `<p class="v${favs[k] ? ' fav' : ''}" data-k="${k}" data-b="${b}" data-c="${c}" data-v="${v}" data-trad="${trad || ''}"><sup>${v}</sup>${html(t)}${temNota(k) ? `<span class="nota-ic">${ICON.lapis}</span>` : ''}</p>`;
+    const corpo = escapar ? esc(t) : html(t);
+    return `<p class="v${favs[k] ? ' fav' : ''}" data-k="${k}" data-b="${b}" data-c="${c}" data-v="${v}" data-trad="${trad || ''}"><sup>${v}</sup>${corpo}${temNota(k) ? `<span class="nota-ic">${ICON.lapis}</span>` : ''}</p>`;
   }
 
   async function telaLeitor(b, c, vAlvo, destacar) {
-    const dados = await carregar(b);
+    const ver = versaoObj();
+    const ehAlmeida = ver.id === 'almeida';
+    const dados = await carregarVersao(ver.id, b);
     const l = INDICE[b], cap = dados[c - 1];
     const marcado = marcadores.some(m => m.b === b && m.c === c);
+    const blocoHtml = ehAlmeida
+      ? versosHtml(b, c, cap, 1, cap.v.length, '')
+      : cap.map(([vn, vt]) => versoHtml(b, c, vn, vt, ver.id, true)).join('');
     pintar(`
       <div class="leitor-topo">
         <button class="icone-btn" id="volta">${ICON.voltar}</button>
         <button class="titulo" id="trocar">${esc(l.n)} ${c}<small>${lidos.has(b + ':' + c) ? 'capítulo lido ✓' : 'toque para escolher outro capítulo'}</small></button>
+        <button class="btn-ver" id="btnVer" title="Trocar tradução">${esc(ver.sigla)}</button>
         <button class="icone-btn ${marcado ? 'on' : ''}" id="marcar" title="Marcador">${marcado ? ICON.fitaCheia : ICON.fita}</button>
         <button class="icone-btn" id="aa" title="Aparência">${ICON.aa}</button>
       </div>
       <article class="texto" id="texto">
-        <div class="cap-cabeca"><div class="livro-nome">${esc(l.n)}</div><div class="num">${c}</div></div>
-        ${cap.s ? `<p class="resumo">${esc(cap.s)}</p>` : ''}
-        ${cap.t ? `<p class="sobrescrito">${esc(cap.t)}</p>` : ''}
-        <div class="bloco">${versosHtml(b, c, cap, 1, cap.v.length, '')}</div>
+        <div class="cap-cabeca"><div class="livro-nome">${esc(l.n)}${ehAlmeida ? '' : ' · ' + esc(ver.sigla)}</div><div class="num">${c}</div></div>
+        ${ehAlmeida && cap.s ? `<p class="resumo">${esc(cap.s)}</p>` : ''}
+        ${ehAlmeida && cap.t ? `<p class="sobrescrito">${esc(cap.t)}</p>` : ''}
+        ${ehAlmeida ? '' : `<p class="sobrescrito">${esc(ver.nome)}</p>`}
+        <div class="bloco">${blocoHtml}</div>
         ${b === 65 && c === l.c.length ? '<div class="fim-biblia"><span class="orn">✦</span><b>FIM</b><small>Fim da Bíblia Sagrada</small></div>' : ''}
         <div class="fim-cap">
           <button class="botao-grande" id="concluir">${lidos.has(b + ':' + c) ? ICON.check + ' Capítulo lido' : ICON.check + ' Marcar como lido e seguir'}</button>
@@ -301,6 +324,7 @@
       </article>`);
     $('#volta').onclick = window.appBack;
     $('#trocar').onclick = () => abrir(telaCapitulos, b);
+    $('#btnVer').onclick = () => modalVersoes(() => telaLeitor(b, c, versoNoTopo() || vAlvo));
     $('#aa').onclick = modalAparencia;
     const prox = () => c < l.c.length ? [b, c + 1] : b < 65 ? [b + 1, 1] : null;
     const ant = () => c > 1 ? [b, c - 1] : b > 0 ? [b - 1, INDICE[b - 1].c.length] : null;
@@ -324,10 +348,10 @@
     if (vAlvo) {
       const el = $(`.v[data-v="${vAlvo}"]`, $('#texto'));
       if (el) {
-        if (destacar) destacar.forEach(v => { const e = $(`.v[data-v="${v}"]`); if (e) e.classList.add('sel'); });
+        if (destacar) destacar.forEach(v => { const e = $(`.v[data-v="${v}"]`); if (e) e.classList.add('foco'); });
         else { el.classList.add('parou'); el.insertAdjacentHTML('beforebegin', `<div class="marca-parou">${ICON.fitaCheia} Você parou aqui</div>`); }
         requestAnimationFrame(() => { tela.scrollTop = el.offsetTop - 90; });
-        if (destacar) setTimeout(() => $$('.v.sel').forEach(e => e.classList.remove('sel')), 2600);
+        if (destacar) setTimeout(() => $$('.v.foco').forEach(e => e.classList.remove('foco')), 2600);
       }
     }
     lembrarPosicao(b, c);
@@ -355,11 +379,16 @@
       selecao.length ? mostrarFolha() : fecharFolha();
     }));
   }
+  function sufTrad(trad) {
+    if (!trad || trad === 'almeida') return '';
+    if (trad === 'arc') return ' (ARC)';
+    return ' (' + versaoObj(trad).sigla + ')';
+  }
   function infoSelecao() {
     const e0 = selecao[0], b = +e0.dataset.b, c = +e0.dataset.c, trad = e0.dataset.trad;
     const vs = selecao.map(e => +e.dataset.v).sort((x, y) => x - y);
     const texto = vs.map(v => puro($(`.v[data-v="${v}"][data-c="${c}"][data-b="${b}"][data-trad="${trad}"]`, tela).innerHTML.replace(/<sup>.*?<\/sup>/, '').replace(/<span class="nota-ic">.*?<\/span>/, ''))).join(' ');
-    return { b, c, vs, trad, texto, ref: refTexto(b, c, vs) + (trad === 'arc' ? ' (ARC)' : ''), chaves: vs.map(v => chaveV(b, c, v, trad)) };
+    return { b, c, vs, trad, texto, ref: refTexto(b, c, vs) + sufTrad(trad), chaves: vs.map(v => chaveV(b, c, v, trad)) };
   }
   function mostrarFolha() {
     const s = infoSelecao();
@@ -368,6 +397,7 @@
     f.innerHTML = `<div class="ref">${esc(s.ref)}</div><div class="botoes">
       <button id="aFav">${todosFav ? ICON.coracaoCheio : ICON.coracao}${todosFav ? 'Remover' : 'Favoritar'}</button>
       <button id="aNota">${ICON.lapis}Anotar</button>
+      <button id="aCmp">${ICON.comparar}Comparar</button>
       <button id="aPub">${ICON.estrela}Publicar</button>
       <button id="aCop">${ICON.copiar}Copiar</button>
       <button id="aEnv">${ICON.enviar}Enviar</button></div>`;
@@ -377,13 +407,14 @@
         if (todosFav) delete favs[k];
         else {
           const el = selecao.find(e => e.dataset.k === k);
-          favs[k] = { ref: refTexto(s.b, s.c, [s.vs[i]]) + (s.trad === 'arc' ? ' (ARC)' : ''), t: puro(el.innerHTML.replace(/<sup>.*?<\/sup>/, '').replace(/<span class="nota-ic">.*?<\/span>/, '')), b: s.b, c: s.c, v: s.vs[i], trad: s.trad, ts: Date.now() };
+          favs[k] = { ref: refTexto(s.b, s.c, [s.vs[i]]) + sufTrad(s.trad), t: puro(el.innerHTML.replace(/<sup>.*?<\/sup>/, '').replace(/<span class="nota-ic">.*?<\/span>/, '')), b: s.b, c: s.c, v: s.vs[i], trad: s.trad, ts: Date.now() };
         }
         const el = $(`.v[data-k="${k}"]`, tela); if (el) el.classList.toggle('fav', !todosFav);
       });
       salvar.favs(); aviso(todosFav ? 'Removido dos favoritos' : 'Guardado nos favoritos ♥'); limparSelecao();
     };
     $('#aNota').onclick = () => { limparSelecao(); modalNota(s); };
+    $('#aCmp').onclick = () => { limparSelecao(); compararVersos(s.b, s.c, s.vs); };
     $('#aPub').onclick = () => { limparSelecao(); publicar(s.texto, s.ref); };
     $('#aCop').onclick = () => { copiar(`“${s.texto}” — ${s.ref}`); limparSelecao(); };
     $('#aEnv').onclick = () => { compartilharTexto(`“${s.texto}”\n— ${s.ref}`); limparSelecao(); };
@@ -497,6 +528,75 @@
     };
   }
   function baixar(cv, ref) { const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = ref.replace(/[^\w]+/g, '_') + '.png'; a.click(); }
+
+  // ------------------------------------------------------------------ seletor de traduções e comparação
+  function modalVersoes(onPick) {
+    const pt = LISTA_VERSOES.filter(v => v.idioma === 'pt');
+    const en = LISTA_VERSOES.filter(v => v.idioma === 'en');
+    const item = v => `<button class="ver-item ${cfg.versao === v.id ? 'ativa' : ''}" data-vid="${v.id}">
+      <span class="ver-badge">${esc(v.sigla)}</span>
+      <span><b>${esc(v.nome)}</b><small>${esc(v.licenca || '')}</small></span>
+      ${cfg.versao === v.id ? `<span style="color:var(--acento)">${ICON.check}</span>` : ''}</button>`;
+    modal(`<h2>Escolher tradução</h2>
+      <div class="grupo" style="margin:6px 0"><h3>Português · ${pt.length}</h3>${pt.map(item).join('')}</div>
+      <div class="grupo" style="margin:14px 0 0"><h3>Inglês · ${en.length}</h3>${en.map(item).join('')}</div>`);
+    $$('[data-vid]').forEach(btn => btn.onclick = () => {
+      cfg.versao = btn.dataset.vid; salvarCfg(); fecharModal();
+      aviso('Tradução: ' + versaoObj().sigla);
+      if (onPick) onPick(cfg.versao);
+    });
+  }
+  async function compararVersos(b, c, vs) {
+    const refBase = refTexto(b, c, vs);
+    modal(`<h2>Comparar · ${esc(refBase)}</h2><p class="suave" style="text-align:center;padding:24px 0">Carregando ${LISTA_VERSOES.length} traduções…</p>`);
+    const carregados = await Promise.all(LISTA_VERSOES.map(async v => {
+      try {
+        const dados = await carregarVersao(v.id, b);
+        const cap = dados[c - 1];
+        let texto = '';
+        if (v.id === 'almeida') {
+          texto = vs.map(vn => cap.v[vn - 1] ? puro(cap.v[vn - 1][0]) : '').filter(Boolean).join(' ');
+        } else {
+          const mapa = new Map(cap);
+          texto = vs.map(vn => mapa.get(vn) || '').filter(Boolean).join(' ');
+        }
+        return { v, texto };
+      } catch (e) {
+        return { v, texto: '' };
+      }
+    }));
+    let filtro = 'todas';
+    const renderCmp = () => {
+      const lista = carregados.filter(x => filtro === 'todas' || x.v.idioma === filtro);
+      const ptN = LISTA_VERSOES.filter(v => v.idioma === 'pt').length;
+      const enN = LISTA_VERSOES.filter(v => v.idioma === 'en').length;
+      $('.janela').innerHTML = `<div class="pega"></div><h2>Comparar · ${esc(refBase)}</h2>
+        <div class="segmentos" style="margin:0 0 12px">
+          <button data-cf="todas" class="${filtro === 'todas' ? 'ativo' : ''}">Todas (${LISTA_VERSOES.length})</button>
+          <button data-cf="pt" class="${filtro === 'pt' ? 'ativo' : ''}">Português (${ptN})</button>
+          <button data-cf="en" class="${filtro === 'en' ? 'ativo' : ''}">Inglês (${enN})</button>
+        </div>
+        ${lista.map(({ v, texto }) => `<div class="cmp-card">
+          <div class="cmp-topo">
+            <span class="ver-badge">${esc(v.sigla)}</span>
+            <b>${esc(v.nome)}</b>
+            ${texto ? `<button data-ccop="${v.id}" title="Copiar">${ICON.copiar}</button>` : ''}
+            <button data-cler="${v.id}" title="Ler nesta tradução">${ICON.abrir}</button>
+          </div>
+          ${texto ? `<p class="cmp-txt">${esc(texto)}</p>` : `<p class="cmp-txt omit">Versículo omitido nesta tradução.</p>`}
+        </div>`).join('')}`;
+      $$('[data-cf]').forEach(bt => bt.onclick = () => { filtro = bt.dataset.cf; renderCmp(); });
+      $$('[data-ccop]').forEach(bt => bt.onclick = () => {
+        const it = carregados.find(x => x.v.id === bt.dataset.ccop);
+        if (it && it.texto) copiar(`“${it.texto}” — ${refBase}${sufTrad(it.v.id)}`);
+      });
+      $$('[data-cler]').forEach(bt => bt.onclick = () => {
+        cfg.versao = bt.dataset.cler; salvarCfg(); fecharModal();
+        irAba('biblia'); abrir(telaLeitor, b, c, vs[0], vs);
+      });
+    };
+    renderCmp();
+  }
 
   // ------------------------------------------------------------------ aparência rápida no leitor
   function modalAparencia() {
@@ -649,7 +749,15 @@
 
   // ------------------------------------------------------------------ AJUSTES
   function telaAjustes() {
+    const verAtual = versaoObj();
     pintar(`<div class="topo"><h1>Ajustes<span class="sub">Deixe a leitura do seu jeito</span></h1></div>
+      <div class="grupo"><h3>Tradução da Bíblia</h3>
+        <button class="linha-ajuste" id="ajVer" style="width:100%;text-align:left">
+          <span class="ver-badge">${esc(verAtual.sigla)}</span>
+          <div><b>${esc(verAtual.nome)}</b><small>${LISTA_VERSOES.length} traduções disponíveis (Português e Inglês) · toque para trocar</small></div>
+          ${ICON.prox}
+        </button>
+      </div>
       <div class="grupo"><h3>Palavras do dia</h3>
         <div class="linha-ajuste"><span style="color:var(--acento)">${ICON.sino}</span><div><b>Um versículo a cada 3 horas</b><small>Uma palavra de Jesus e das Escrituras para te acolher ao longo do dia</small></div><button class="chave ${cfg.palavras ? 'on' : ''}" id="chPal"></button></div>
         <div class="linha-ajuste"><div><b>Silêncio à noite</b><small>Sem avisos entre 22h e 6h (palavras às 6h, 9h, 12h, 15h, 18h e 21h)</small></div><button class="chave ${cfg.silencio ? 'on' : ''}" id="chSil"></button></div>
@@ -660,11 +768,12 @@
         <div class="duas"><button class="botao-grande claro" id="exp">${ICON.enviar} Guardar cópia</button><button class="botao-grande claro" id="imp">${ICON.abrir} Restaurar</button></div>
         <p class="creditos">A cópia reúne favoritos, anotações, marcadores e progresso. Guarde-a no Drive ou envie para você mesmo.</p></div>
       <div class="grupo"><h3>Sobre</h3><p class="creditos">
-        Texto bíblico completo: <b>Bíblia Sagrada</b>, Almeida Revista e Corrigida de 1914 revisada — © 2015 Intellectual Reserve, Inc. Inclui os resumos de capítulo dessa edição.<br>
+        Texto principal: <b>Bíblia Sagrada</b>, Almeida Revista e Corrigida de 1914 revisada — © 2015 Intellectual Reserve, Inc. (transcrita fielmente do PDF do usuário, sem alterações).<br>
+        Traduções adicionais em licença aberta / domínio público (via eBible.org): <b>Bíblia Livre (BLT)</b> (CC BY 3.0), <b>Nova Bíblia Viva 2007 (ONBV)</b> (Biblica® Open, CC BY-SA 4.0), <b>KJV</b>, <b>BSB</b> (CC0), <b>WEB</b>, <b>ASV (1901)</b>, <b>YLT98</b> e <b>RV (1885)</b>.<br>
         Plano “Bíblia em um ano” organizado como a <b>Bíblia 365</b> (Editora Mundo Cristão). Dias 1 a 6 com o texto ARC 4ª edição — © 2009 Sociedade Bíblica do Brasil.<br>
-        Textos transcritos dos PDFs do usuário para leitura pessoal, conferidos palavra por palavra. App de uso pessoal, sem anúncios e sem internet.<br>
-        Fontes Literata e Cormorant Garamond (SIL Open Font License).</p></div>`);
+        App de uso pessoal, sem anúncios e 100% offline. Fontes Literata e Cormorant Garamond (SIL Open Font License).</p></div>`);
     ligarAparencia();
+    $('#ajVer').onclick = () => modalVersoes(() => telaAjustes());
     $('#chPal').onclick = () => { cfg.palavras = !cfg.palavras; salvarCfg(); configurarNativo(true); telaAjustes(); };
     $('#chSil').onclick = () => { cfg.silencio = !cfg.silencio; salvarCfg(); configurarNativo(false); telaAjustes(); };
     $('#testar').onclick = () => { if (N && N.palavraAgora) N.palavraAgora(); else aviso('Disponível no celular'); };

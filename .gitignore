@@ -10,3 +10,4 @@ android/.kotlin/
 android/app/build/
 android/local.properties
 *.apk
+ferramentas/dados_extraidos/ebible/
