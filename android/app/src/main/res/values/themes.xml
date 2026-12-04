@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.Biblia" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#F6F0E4</item>
+        <item name="android:statusBarColor">#FCF8F0</item>
+        <item name="android:navigationBarColor">#FCF8F0</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

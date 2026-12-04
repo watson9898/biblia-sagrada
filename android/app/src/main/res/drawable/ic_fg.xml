@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Capa / lombada da Biblia -->
+    <path
+        android:fillColor="#4E3B2B"
+        android:strokeColor="#C9A252"
+        android:strokeWidth="2.2"
+        android:pathData="M34,26 H70 A5,5 0 0,1 75,31 V77 A5,5 0 0,1 70,82 H34 A4,4 0 0,1 30,78 V30 A4,4 0 0,1 34,26 Z" />
+    <!-- Lombada lateral -->
+    <path
+        android:fillColor="#3B2C20"
+        android:pathData="M34,27 H39 V81 H34 A3,3 0 0,1 31,78 V30 A3,3 0 0,1 34,27 Z" />
+    <!-- Bordas de paginas (pergaminho) -->
+    <path
+        android:fillColor="#F6F0E4"
+        android:pathData="M36,76 H73 V80 H36 A2,2 0 0,1 34,78 A2,2 0 0,1 36,76 Z" />
+    <!-- Fita marcadora dourada -->
+    <path
+        android:fillColor="#C9A252"
+        android:pathData="M56,77 H62 V88 L59,85 L56,88 Z" />
+    <!-- Cruz dourada centralizada na capa -->
+    <path
+        android:fillColor="#E2C073"
+        android:pathData="M54.5,38 H58.5 V46 H65.5 V50 H58.5 V65 H54.5 V50 H47.5 V46 H54.5 Z" />
+</vector>
