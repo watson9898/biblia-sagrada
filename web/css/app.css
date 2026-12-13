@@ -10,13 +10,19 @@
 html, body { margin: 0; height: 100%; background: var(--fundo); color: var(--texto); }
 body { font-family: var(--sans); -webkit-font-smoothing: antialiased; overscroll-behavior: none;
   transition: background-color .35s ease, color .35s ease; }
-button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
 input, textarea, select { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; border-radius: 8px; }
+.skip-link { position: fixed; top: -100px; left: 12px; z-index: 200; padding: 10px 16px; border-radius: 12px; background: var(--texto); color: var(--superficie); font-weight: 600; text-decoration: none; box-shadow: var(--sombra); }
+.skip-link:focus { top: 10px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
 svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 [hidden] { display: none !important; }
 
 #app { height: 100%; display: flex; flex-direction: column; }
-#tela { flex: 1; overflow-y: auto; overflow-x: hidden; padding-bottom: 24px; scroll-behavior: auto; }
+#tela { flex: 1; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; padding-bottom: 24px; scroll-behavior: auto; }
 #abas { min-height: var(--abas); padding-bottom: env(safe-area-inset-bottom, 0px); flex: none; display: flex; border-top: 1px solid var(--linha); background: var(--superficie); }
 #abas button { flex: 1; height: var(--abas); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
   font-size: 11.5px; color: var(--suave); letter-spacing: .02em; transition: color .2s; }
@@ -62,7 +68,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .palavra .prox { font-size: 12.5px; color: var(--suave); margin-top: 10px; }
 .cont { display: flex; align-items: center; gap: 14px; }
 .cont .anel { flex: none; }
-.cont h3 { margin: 4px 0 2px; font-family: var(--fonte); font-weight: 600; font-size: 18px; }
+.cont h2, .cont h3, .cont-tit { display: block; margin: 4px 0 2px; font-family: var(--fonte); font-weight: 600; font-size: 18px; }
 .cont p { margin: 0; color: var(--suave); font-size: 13.5px; }
 .numeros { display: flex; gap: 10px; margin: 4px 16px; }
 .numeros div { flex: 1; background: var(--superficie); border-radius: 14px; padding: 12px; text-align: center; box-shadow: var(--sombra); }
@@ -75,7 +81,7 @@ svg.anel { width: auto; height: auto; }
 .anel text { fill: var(--texto); stroke: none; font-size: 13px; font-weight: 600; font-family: var(--sans); }
 
 /* ---------- livros e capitulos ---------- */
-.lista-livros { padding: 4px 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lista-livros { padding: 4px 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .livro { background: var(--superficie); border-radius: 14px; padding: 13px 14px; text-align: left; box-shadow: var(--sombra);
   display: flex; flex-direction: column; gap: 6px; min-height: 66px; }
 .livro b { font-family: var(--fonte); font-weight: 600; font-size: 16px; line-height: 1.25; }
@@ -84,7 +90,9 @@ svg.anel { width: auto; height: auto; }
 .livro small { color: var(--suave); font-size: 12px; }
 .busca { margin: 6px 16px 10px; display: flex; align-items: center; gap: 8px; background: var(--superficie); border-radius: 14px;
   padding: 0 14px; box-shadow: var(--sombra); }
-.busca input { flex: 1; border: 0; background: none; padding: 13px 0; outline: none; font-size: 15px; }
+.busca:focus-within { box-shadow: var(--sombra), 0 0 0 2px var(--acento); }
+.busca input { flex: 1; border: 0; background: none; padding: 13px 0; outline: none; font-size: 15px; min-width: 0; }
+.busca input:focus-visible { outline: none; }
 .grade-caps { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 8px; padding: 6px 16px 20px; }
 .grade-caps button { aspect-ratio: 1; border-radius: 14px; background: var(--superficie); box-shadow: var(--sombra);
   font-family: var(--fonte); font-size: 17px; position: relative; }
@@ -96,19 +104,19 @@ svg.anel { width: auto; height: auto; }
 .leitor-topo { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 4px; padding: 8px 8px;
   background: color-mix(in srgb, var(--fundo) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid color-mix(in srgb, var(--linha) 60%, transparent); }
-.leitor-topo .titulo { flex: 1; text-align: center; font-family: var(--fonte); font-weight: 600; font-size: 17px; }
+.leitor-topo .titulo { flex: 1; text-align: center; font-family: var(--fonte); font-weight: 600; font-size: 17px; margin: 0; }
 .leitor-topo .titulo small { display: block; font-family: var(--sans); font-weight: 400; font-size: 11.5px; color: var(--suave); }
 .leitor-topo .icone-btn.on { color: var(--acento); }
 .btn-ver { padding: 6px 11px; border-radius: 999px; background: var(--acento-fraco); color: var(--acento); font-size: 12px; font-weight: 700; letter-spacing: .04em; flex: none; }
 .btn-ver:active { transform: scale(.96); }
 .texto { padding: 6px 22px 30px; font-family: var(--fonte); font-size: var(--fs); line-height: var(--lh); max-width: 760px; margin: 0 auto; }
-.cap-cabeca { text-align: center; margin: 22px 0 18px; }
-.cap-cabeca .livro-nome { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--suave); font-family: var(--sans); }
-.cap-cabeca .num { font-size: 54px; line-height: 1.1; color: var(--acento); font-weight: 400; }
+.cap-cabeca { text-align: center; margin: 22px 0 18px; font-weight: 400; }
+.cap-cabeca .livro-nome { display: block; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--suave); font-family: var(--sans); font-weight: 600; }
+.cap-cabeca .num { display: block; font-size: 54px; line-height: 1.1; color: var(--acento); font-weight: 400; }
 .resumo { font-style: italic; font-size: .82em; line-height: 1.6; color: var(--suave); border-left: 3px solid var(--acento-fraco);
   padding: 2px 0 2px 14px; margin: 0 0 20px; }
 .sobrescrito { text-align: center; font-size: .78em; color: var(--suave); margin: -6px 0 16px; letter-spacing: .02em; }
-.estrofe { text-align: center; margin: 26px 0 6px; color: var(--acento); font-size: .9em; letter-spacing: .1em; }
+.estrofe { text-align: center; margin: 26px 0 6px; color: var(--acento); font-size: .9em; letter-spacing: .1em; font-weight: 600; }
 .estrofe-resumo { text-align: center; font-style: italic; font-size: .8em; color: var(--suave); margin: 0 0 10px; }
 .v { margin: 0 0 .35em; padding: 2px 6px; margin-left: -6px; margin-right: -6px; border-radius: 8px; transition: background .2s; position: relative; }
 .v sup { font-family: var(--sans); font-size: .55em; font-weight: 700; color: var(--acento); margin-right: 4px; vertical-align: .55em; }
@@ -149,7 +157,7 @@ svg.anel { width: auto; height: auto; }
 /* ---------- modal ---------- */
 #modal { position: fixed; inset: 0; z-index: 30; background: rgba(20, 16, 10, .45); display: flex; align-items: flex-end; animation: esmaece .2s; }
 @keyframes esmaece { from { opacity: 0; } }
-.janela { background: var(--fundo); width: 100%; max-height: 92%; overflow-y: auto; border-radius: 24px 24px 0 0; padding: 8px 18px 26px;
+.janela { background: var(--fundo); width: 100%; max-height: 92%; overflow-y: auto; overscroll-behavior: contain; border-radius: 24px 24px 0 0; padding: 8px 18px 26px;
   animation: sobe .25s ease; }
 .janela .pega { width: 44px; height: 5px; border-radius: 5px; background: var(--linha); margin: 6px auto 10px; }
 .janela h2 { font-family: var(--fonte); font-weight: 600; font-size: 21px; margin: 4px 0 12px; }
@@ -209,12 +217,12 @@ svg.anel { width: auto; height: auto; }
 
 /* ---------- ajustes ---------- */
 .grupo { margin: 18px 16px 6px; }
-.grupo h3 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--suave); margin: 0 4px 8px; font-weight: 600; }
-.amostras { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.grupo h2, .grupo h3 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--suave); margin: 0 4px 8px; font-weight: 600; }
+.amostras { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .amostra { aspect-ratio: 1; border-radius: 16px; border: 2px solid var(--linha); position: relative; display: grid; place-items: center;
   font-family: var(--fonte); font-size: 18px; }
 .amostra.ativa { border-color: var(--acento); box-shadow: 0 0 0 3px var(--acento-fraco); }
-.amostra small { position: absolute; bottom: -18px; left: 0; right: 0; text-align: center; font-family: var(--sans); font-size: 10.5px; color: var(--suave); white-space: nowrap; }
+.amostra small { position: absolute; bottom: -18px; left: -2px; right: -2px; text-align: center; font-family: var(--sans); font-size: 10px; color: var(--suave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .amostras.com-nome { row-gap: 26px; margin-bottom: 14px; }
 .cores { display: flex; gap: 12px; flex-wrap: wrap; }
 .cor { width: 38px; height: 38px; border-radius: 50%; border: 3px solid var(--fundo); box-shadow: 0 0 0 1px var(--linha); }
@@ -235,5 +243,19 @@ input[type=range] { width: 100%; accent-color: var(--acento); }
   padding: 14px 16px; box-shadow: var(--sombra); }
 .creditos { font-size: 12.5px; color: var(--suave); line-height: 1.6; padding: 0 4px; }
 
+.linha-ajuste label { font-size: 15px; font-weight: 500; display: block; }
 #aviso { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--abas) + 18px); z-index: 40; background: #2b2520; color: #f4efe6;
   padding: 11px 18px; border-radius: 12px; font-size: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.25); animation: sobe .2s; max-width: 86%; text-align: center; }
+
+@media (min-width: 760px) {
+  .saudacao, .topo, .segmentos, .busca, .lista-livros, .grade-caps, .titulo-livro-pdf, .cartao, .numeros, .mes, .dia, .item-estudo, .grupo {
+    max-width: 728px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .folha { max-width: 560px; margin: 0 auto; }
+  #modal { align-items: center; justify-content: center; padding: 20px; }
+  .janela { max-width: 560px; max-height: 86vh; border-radius: 24px; padding: 12px 24px 26px; box-shadow: 0 24px 60px rgba(0,0,0,.28); }
+  #abas { justify-content: center; }
+  #abas button { max-width: 144px; }
+}

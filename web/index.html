@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FCF8F0">
 <title>Bíblia Sagrada</title>
 <!-- pwa -->
@@ -19,18 +19,19 @@
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
+<a class="skip-link" href="#tela">Ir para o conteúdo</a>
 <div id="app">
-  <main id="tela"></main>
-  <nav id="abas">
-    <button data-aba="inicio"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg><span>Início</span></button>
-    <button data-aba="biblia"><svg viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3M12 6.5v6M9.5 8.8h5"/></svg><span>Bíblia</span></button>
-    <button data-aba="plano"><svg viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 9h16M8 2.5v3M16 2.5v3M8.5 14.5l2.2 2.2 4.8-4.7"/></svg><span>Plano</span></button>
-    <button data-aba="estudo"><svg viewBox="0 0 24 24"><path d="M15.5 4.5l4 4L9 19H5v-4zM13 7l4 4"/></svg><span>Estudo</span></button>
-    <button data-aba="ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2 5.5 5.5"/></svg><span>Ajustes</span></button>
+  <main id="tela" tabindex="-1"></main>
+  <nav id="abas" aria-label="Navegação principal">
+    <button type="button" data-aba="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg><span>Início</span></button>
+    <button type="button" data-aba="biblia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3M12 6.5v6M9.5 8.8h5"/></svg><span>Bíblia</span></button>
+    <button type="button" data-aba="plano"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 9h16M8 2.5v3M16 2.5v3M8.5 14.5l2.2 2.2 4.8-4.7"/></svg><span>Plano</span></button>
+    <button type="button" data-aba="estudo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5l4 4L9 19H5v-4zM13 7l4 4"/></svg><span>Estudo</span></button>
+    <button type="button" data-aba="ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2 5.5 5.5"/></svg><span>Ajustes</span></button>
   </nav>
-  <div id="acoes" class="folha" hidden></div>
+  <div id="acoes" class="folha" role="region" aria-label="Ações do versículo" hidden></div>
   <div id="modal" hidden></div>
-  <div id="aviso" hidden></div>
+  <div id="aviso" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 </div>
 <script src="data/indice.js"></script>
 <script src="data/plano.js"></script>

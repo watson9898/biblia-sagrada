@@ -12,24 +12,24 @@
   INDICE.forEach((l, i) => { IDX[l.n] = i; });
   const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   const ICON = {
-    voltar: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
-    prox: '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
-    coracao: '<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg>',
-    coracaoCheio: '<svg viewBox="0 0 24 24" style="fill:currentColor"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg>',
-    lapis: '<svg viewBox="0 0 24 24"><path d="M15.5 4.5l4 4L9 19H5v-4zM13 7l4 4"/></svg>',
-    estrela: '<svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg>',
-    copiar: '<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
-    enviar: '<svg viewBox="0 0 24 24"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
-    fita: '<svg viewBox="0 0 24 24"><path d="M7 3h10v18l-5-4-5 4z"/></svg>',
-    fitaCheia: '<svg viewBox="0 0 24 24" style="fill:currentColor"><path d="M7 3h10v18l-5-4-5 4z"/></svg>',
-    lixo: '<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
-    abrir: '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
-    check: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
-    livro: '<svg viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/></svg>',
-    aa: '<svg viewBox="0 0 24 24"><path d="M3 18l5-12 5 12M4.8 14h6.4M14 18l3.5-8 3.5 8M15.2 15.5h4.6"/></svg>',
-    sino: '<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg>',
-    lupa: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
-    comparar: '<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h16M17 9l3 3-3 3"/></svg>'
+    voltar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+    prox: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+    coracao: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg>',
+    coracaoCheio: '<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg>',
+    lapis: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5l4 4L9 19H5v-4zM13 7l4 4"/></svg>',
+    estrela: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg>',
+    copiar: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
+    enviar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
+    fita: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18l-5-4-5 4z"/></svg>',
+    fitaCheia: '<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor"><path d="M7 3h10v18l-5-4-5 4z"/></svg>',
+    lixo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+    abrir: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    livro: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/></svg>',
+    aa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l5-12 5 12M4.8 14h6.4M14 18l3.5-8 3.5 8M15.2 15.5h4.6"/></svg>',
+    sino: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg>',
+    lupa: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
+    comparar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16M17 9l3 3-3 3"/></svg>'
   };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   // texto puro para copiar, compartilhar e imagens: versalete vira MAIÚSCULAS, como no impresso
@@ -174,7 +174,11 @@
   let abaAtual = 'inicio';
   function irAba(aba, manterPilha) {
     abaAtual = aba; if (!manterPilha) pilha.length = 0;
-    $$('#abas button').forEach(b => b.classList.toggle('ativa', b.dataset.aba === aba));
+    $$('#abas button').forEach(b => {
+      const ativo = b.dataset.aba === aba;
+      b.classList.toggle('ativa', ativo);
+      if (ativo) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
     fecharFolha();
     ({ inicio: telaInicio, biblia: telaLivros, plano: telaPlano, estudo: telaEstudo, ajustes: telaAjustes })[aba]();
   }
@@ -187,13 +191,19 @@
     if (abaAtual !== 'inicio') { irAba('inicio'); return true; }
     return false;
   };
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && (!$('#modal').hidden || !$('#acoes').hidden)) {
+      e.preventDefault();
+      window.appBack();
+    }
+  });
   $$('#abas button').forEach(b => b.addEventListener('click', () => irAba(b.dataset.aba)));
   function pintar(h) { tela.innerHTML = h; tela.scrollTop = 0; }
 
   // ------------------------------------------------------------------ INÍCIO
   function anel(pct, tam = 56, txt) {
     const r = tam / 2 - 5, c = 2 * Math.PI * r;
-    return `<svg class="anel" width="${tam}" height="${tam}" viewBox="0 0 ${tam} ${tam}"><circle class="fundo-anel" cx="${tam / 2}" cy="${tam / 2}" r="${r}"/>` +
+    return `<svg class="anel" width="${tam}" height="${tam}" viewBox="0 0 ${tam} ${tam}" aria-hidden="true"><circle class="fundo-anel" cx="${tam / 2}" cy="${tam / 2}" r="${r}"/>` +
       `<circle class="frente-anel" cx="${tam / 2}" cy="${tam / 2}" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - pct)}" transform="rotate(-90 ${tam / 2} ${tam / 2})"/>` +
       `<text x="50%" y="50%" text-anchor="middle" dominant-baseline="central">${txt != null ? txt : Math.round(pct * 100) + '%'}</text></svg>`;
   }
@@ -219,12 +229,12 @@
         </div>
         <div class="prox">${cfg.palavras ? 'Próxima palavra às ' + proximaHora() : 'Palavras do dia desligadas nos Ajustes'}</div>
       </section>
-      ${pos ? `<button class="cartao cont" id="continuar" style="width:calc(100% - 32px);text-align:left">
+      ${pos ? `<button type="button" class="cartao cont" id="continuar" style="width:calc(100% - 32px);text-align:left">
         <span class="anel">${anel(INDICE[pos.b].c.filter((_, i) => lidos.has(pos.b + ':' + (i + 1))).length / INDICE[pos.b].c.length, 52)}</span>
-        <span style="flex:1"><span class="rotulo">Continuar leitura</span><h3>${INDICE[pos.b].n} ${pos.c}</h3><p>Você parou no versículo ${pos.v}</p></span>${ICON.prox}</button>` : ''}
-      <button class="cartao cont" id="hoje" style="width:calc(100% - 32px);text-align:left">
+        <span style="flex:1"><span class="rotulo">Continuar leitura</span><strong class="cont-tit">${INDICE[pos.b].n} ${pos.c}</strong><p>Você parou no versículo ${pos.v}</p></span>${ICON.prox}</button>` : ''}
+      <button type="button" class="cartao cont" id="hoje" style="width:calc(100% - 32px);text-align:left">
         <span>${anel(diasFeitos.has(dia) ? 1 : 0, 52, dia)}</span>
-        <span style="flex:1"><span class="rotulo">Leitura de hoje · Dia ${dia}</span><h3>${diasFeitos.has(dia) ? 'Concluída ✓' : 'Bíblia em um ano'}</h3>
+        <span style="flex:1"><span class="rotulo">Leitura de hoje · Dia ${dia}</span><strong class="cont-tit">${diasFeitos.has(dia) ? 'Concluída ✓' : 'Bíblia em um ano'}</strong>
         <p>${faixaTexto(pd.vt)} · ${faixaTexto(pd.nt)} · ${faixaTexto(pd.sl)} · ${faixaTexto(pd.pv)}</p></span>${ICON.prox}</button>
       <div class="numeros">
         <div><b>${diasFeitos.size}</b><span>dias do plano</span></div>
@@ -251,7 +261,7 @@
     const itens = INDICE.map((l, i) => ({ l, i })).filter(x => filtro ? x.l.n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').includes(filtro.normalize('NFD').replace(/[̀-ͯ]/g, '')) : x.l.t === testamento);
     pintar(`
       <div class="topo"><h1>Bíblia Sagrada<span class="sub">${INDICE.reduce((s, l) => s + l.c.reduce((a, b) => a + b, 0), 0).toLocaleString('pt-BR')} versículos · 66 livros</span></h1></div>
-      <label class="busca">${ICON.lupa}<input id="filtro" placeholder="Procurar livro" value="${esc(telaLivros.f || '')}"></label>
+      <label class="busca">${ICON.lupa}<input id="filtro" aria-label="Procurar livro" placeholder="Procurar livro" value="${esc(telaLivros.f || '')}"></label>
       ${filtro ? '' : `<div class="segmentos"><button data-t="VT" class="${testamento === 'VT' ? 'ativo' : ''}">Velho Testamento</button><button data-t="NT" class="${testamento === 'NT' ? 'ativo' : ''}">Novo Testamento</button></div>`}
       <div class="lista-livros">${itens.map(({ l, i }) => {
         const n = l.c.filter((_, k) => lidos.has(i + ':' + (k + 1))).length;
@@ -265,7 +275,7 @@
   function telaCapitulos(b) {
     const l = INDICE[b], pos = loja.get('pos', null);
     pintar(`
-      <div class="topo"><button class="icone-btn" id="volta">${ICON.voltar}</button><h1>${esc(l.n)}<span class="sub">${l.c.filter((_, k) => lidos.has(b + ':' + (k + 1))).length} de ${l.c.length} capítulos lidos</span></h1></div>
+      <div class="topo"><button type="button" class="icone-btn" id="volta" aria-label="Voltar para livros">${ICON.voltar}</button><h1>${esc(l.n)}<span class="sub">${l.c.filter((_, k) => lidos.has(b + ':' + (k + 1))).length} de ${l.c.length} capítulos lidos</span></h1></div>
       ${l.ti ? `<p class="titulo-livro-pdf">${esc(l.ti)}</p>` : ''}
       <div class="grade-caps">${l.c.map((_, k) => `<button data-c="${k + 1}" class="${lidos.has(b + ':' + (k + 1)) ? 'lido' : ''} ${pos && pos.b === b && pos.c === k + 1 ? 'aqui' : ''}">${k + 1}</button>`).join('')}</div>`);
     $('#volta').onclick = window.appBack;
@@ -277,7 +287,7 @@
     let h = '';
     for (let v = de; v <= ate; v++) {
       const item = cap.v[v - 1];
-      if (item[2]) h += `<div class="estrofe">${esc(item[2].l)}</div>${item[2].ls ? `<div class="estrofe-resumo">${esc(item[2].ls)}</div>` : ''}`;
+      if (item[2]) h += `<h2 class="estrofe">${esc(item[2].l)}</h2>${item[2].ls ? `<div class="estrofe-resumo">${esc(item[2].ls)}</div>` : ''}`;
       h += versoHtml(b, c, v, item[0], trad);
     }
     return h;
@@ -287,7 +297,7 @@
   function versoHtml(b, c, v, t, trad, escapar) {
     const k = chaveV(b, c, v, trad);
     const corpo = escapar ? esc(t) : html(t);
-    return `<p class="v${favs[k] ? ' fav' : ''}" data-k="${k}" data-b="${b}" data-c="${c}" data-v="${v}" data-trad="${trad || ''}"><sup>${v}</sup>${corpo}${temNota(k) ? `<span class="nota-ic">${ICON.lapis}</span>` : ''}</p>`;
+    return `<p class="v${favs[k] ? ' fav' : ''}" data-k="${k}" data-b="${b}" data-c="${c}" data-v="${v}" data-trad="${trad || ''}" tabindex="0" role="button" aria-label="${esc(INDICE[b].n)} ${c}:${v}"><sup>${v}</sup>${corpo}${temNota(k) ? `<span class="nota-ic">${ICON.lapis}</span>` : ''}</p>`;
   }
 
   async function telaLeitor(b, c, vAlvo, destacar) {
@@ -301,14 +311,14 @@
       : cap.map(([vn, vt]) => versoHtml(b, c, vn, vt, ver.id, true)).join('');
     pintar(`
       <div class="leitor-topo">
-        <button class="icone-btn" id="volta">${ICON.voltar}</button>
-        <button class="titulo" id="trocar">${esc(l.n)} ${c}<small>${lidos.has(b + ':' + c) ? 'capítulo lido ✓' : 'toque para escolher outro capítulo'}</small></button>
-        <button class="btn-ver" id="btnVer" title="Trocar tradução">${esc(ver.sigla)}</button>
-        <button class="icone-btn ${marcado ? 'on' : ''}" id="marcar" title="Marcador">${marcado ? ICON.fitaCheia : ICON.fita}</button>
-        <button class="icone-btn" id="aa" title="Aparência">${ICON.aa}</button>
+        <button type="button" class="icone-btn" id="volta" aria-label="Voltar">${ICON.voltar}</button>
+        <button type="button" class="titulo" id="trocar">${esc(l.n)} ${c}<small>${lidos.has(b + ':' + c) ? 'capítulo lido ✓' : 'toque para escolher outro capítulo'}</small></button>
+        <button type="button" class="btn-ver" id="btnVer" title="Trocar tradução" aria-label="Trocar tradução (${esc(ver.sigla)})">${esc(ver.sigla)}</button>
+        <button type="button" class="icone-btn ${marcado ? 'on' : ''}" id="marcar" title="Marcador" aria-label="${marcado ? 'Remover marcador' : 'Colocar marcador'}" aria-pressed="${marcado}">${marcado ? ICON.fitaCheia : ICON.fita}</button>
+        <button type="button" class="icone-btn" id="aa" title="Aparência" aria-label="Aparência da leitura">${ICON.aa}</button>
       </div>
       <article class="texto" id="texto">
-        <div class="cap-cabeca"><div class="livro-nome">${esc(l.n)}${ehAlmeida ? '' : ' · ' + esc(ver.sigla)}</div><div class="num">${c}</div></div>
+        <h1 class="cap-cabeca"><span class="livro-nome">${esc(l.n)}${ehAlmeida ? '' : ' · ' + esc(ver.sigla)}</span><span class="num">${c}</span></h1>
         ${ehAlmeida && cap.s ? `<p class="resumo">${esc(cap.s)}</p>` : ''}
         ${ehAlmeida && cap.t ? `<p class="sobrescrito">${esc(cap.t)}</p>` : ''}
         ${ehAlmeida ? '' : `<p class="sobrescrito">${esc(ver.nome)}</p>`}
@@ -342,6 +352,7 @@
       if (i >= 0) { marcadores.splice(i, 1); aviso('Marcador removido'); }
       else { marcadores.unshift({ b, c, v: versoNoTopo() || 1, ts: Date.now() }); aviso('Marcador colocado nesta página'); }
       salvar.marcadores(); const on = i < 0; const btn = $('#marcar'); btn.classList.toggle('on', on); btn.innerHTML = on ? ICON.fitaCheia : ICON.fita;
+      btn.setAttribute('aria-pressed', String(on)); btn.setAttribute('aria-label', on ? 'Remover marcador' : 'Colocar marcador');
     };
     ligarVersos();
     // marcador de onde parou
@@ -372,12 +383,16 @@
   let selecao = []; // elementos .v
   function ligarVersos() {
     tela.onscroll = null;
-    $$('.v', tela).forEach(e => e.addEventListener('click', () => {
+    const alternar = e => {
       if (selecao.length && (selecao[0].dataset.b !== e.dataset.b || selecao[0].dataset.c !== e.dataset.c || selecao[0].dataset.trad !== e.dataset.trad)) limparSelecao();
       e.classList.toggle('sel');
       selecao = $$('.v.sel', tela);
       selecao.length ? mostrarFolha() : fecharFolha();
-    }));
+    };
+    $$('.v', tela).forEach(e => {
+      e.addEventListener('click', () => alternar(e));
+      e.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); alternar(e); } });
+    });
   }
   function sufTrad(trad) {
     if (!trad || trad === 'almeida') return '';
@@ -422,7 +437,8 @@
   function fecharFolha() { $('#acoes').hidden = true; }
   function limparSelecao() { $$('.v.sel', tela).forEach(e => e.classList.remove('sel')); selecao = []; fecharFolha(); }
   function copiar(t) {
-    if (N && N.copiar) N.copiar(t); else if (navigator.clipboard) navigator.clipboard.writeText(t);
+    if (N && N.copiar) N.copiar(t);
+    else if (navigator.clipboard) navigator.clipboard.writeText(t).catch(() => aviso('Não foi possível copiar'));
     aviso('Copiado');
   }
   function compartilharTexto(t) {
@@ -432,9 +448,31 @@
   }
 
   // ------------------------------------------------------------------ modal
-  function modal(h) { const m = $('#modal'); m.innerHTML = `<div class="janela"><div class="pega"></div>${h}</div>`; m.hidden = false;
-    m.onclick = e => { if (e.target === m) fecharModal(); }; return m; }
-  function fecharModal() { $('#modal').hidden = true; $('#modal').innerHTML = ''; }
+  let _modalRetorno = null;
+  let _modalSeq = 0;
+  function modal(h) {
+    _modalRetorno = document.activeElement;
+    const m = $('#modal');
+    m.innerHTML = `<div class="janela" role="dialog" aria-modal="true" tabindex="-1"><div class="pega"></div>${h}</div>`;
+    m.hidden = false;
+    const j = $('.janela', m);
+    const tit = $('h2', j);
+    if (tit) { tit.id = tit.id || ('modalTit' + (++_modalSeq)); j.setAttribute('aria-labelledby', tit.id); }
+    else j.setAttribute('aria-label', 'Janela');
+    tela.inert = true; $('#abas').inert = true; $('#acoes').inert = true;
+    m.onclick = e => { if (e.target === m) fecharModal(); };
+    requestAnimationFrame(() => { if (j.isConnected) j.focus({ preventScroll: true }); });
+    return m;
+  }
+  function fecharModal() {
+    const m = $('#modal'); if (m.hidden) return;
+    m.hidden = true; m.innerHTML = '';
+    tela.inert = false; $('#abas').inert = false; $('#acoes').inert = false;
+    const ret = _modalRetorno; _modalRetorno = null;
+    if (ret && ret.isConnected && typeof ret.focus === 'function') {
+      requestAnimationFrame(() => { if (ret.isConnected) ret.focus({ preventScroll: true }); });
+    }
+  }
 
   // ------------------------------------------------------------------ anotações
   function modalNota(s, idExistente) {
@@ -442,9 +480,9 @@
     const atual = notas[id];
     modal(`<h2>Anotação de estudo</h2>
       <div class="citacao"><b>${esc(s.ref)}</b>${esc(s.texto)}</div>
-      <textarea id="nt" placeholder="O que este versículo diz ao seu coração? Escreva sua reflexão, uma oração ou o que aprendeu…">${esc(atual ? atual.nota : '')}</textarea>
+      <textarea id="nt" aria-label="Anotação de estudo" placeholder="O que este versículo diz ao seu coração? Escreva sua reflexão, uma oração ou o que aprendeu…">${esc(atual ? atual.nota : '')}</textarea>
       <div class="duas" style="margin-top:12px">${atual ? `<button class="botao-grande claro" id="ntDel">${ICON.lixo} Apagar</button>` : ''}<button class="botao-grande" id="ntOk">${ICON.check} Salvar</button></div>`);
-    const ta = $('#nt'); setTimeout(() => ta.focus(), 250);
+    const ta = $('#nt'); setTimeout(() => { if (ta.isConnected) ta.focus(); }, 250);
     $('#ntOk').onclick = () => {
       const txt = ta.value.trim();
       if (!txt) { delete notas[id]; } else notas[id] = { ref: s.ref, t: s.texto, nota: txt, b: s.b, c: s.c, vs: s.vs, trad: s.trad, chaves: s.chaves, ts: atual ? atual.ts : Date.now(), ed: Date.now() };
@@ -511,12 +549,12 @@
   function publicar(texto, ref) {
     modal(`<h2>Publicar versículo</h2>
       <canvas class="previa" id="cv"></canvas>
-      <div class="chips">${ESTILOS.map(e => `<button class="chip ${e.id === estiloPub ? 'ativo' : ''}" data-e="${e.id}" style="background:linear-gradient(150deg,${e.g.join(',')})"></button>`).join('')}</div>
+      <div class="chips">${ESTILOS.map(e => `<button type="button" class="chip ${e.id === estiloPub ? 'ativo' : ''}" data-e="${e.id}" aria-label="Estilo ${esc(e.id)}" aria-pressed="${e.id === estiloPub}" style="background:linear-gradient(150deg,${e.g.join(',')})"></button>`).join('')}</div>
       <div class="duas"><button class="botao-grande claro" id="pbSalvar">${ICON.livro} Salvar na galeria</button><button class="botao-grande" id="pbEnviar">${ICON.enviar} Compartilhar</button></div>`);
     const cv = $('#cv');
     const desenhar = () => desenharCartao(cv, texto, ref, ESTILOS.find(e => e.id === estiloPub) || ESTILOS[0]);
     desenhar();
-    $$('.chip').forEach(c => c.onclick = () => { estiloPub = c.dataset.e; loja.set('estiloPub', estiloPub); $$('.chip').forEach(x => x.classList.toggle('ativo', x === c)); desenhar(); });
+    $$('.chip').forEach(c => c.onclick = () => { estiloPub = c.dataset.e; loja.set('estiloPub', estiloPub); $$('.chip').forEach(x => { const on = x === c; x.classList.toggle('ativo', on); x.setAttribute('aria-pressed', String(on)); }); desenhar(); });
     const png = () => cv.toDataURL('image/png').split(',')[1];
     $('#pbEnviar').onclick = () => {
       if (N && N.compartilharImagem) N.compartilharImagem(png(), `“${texto}” — ${ref}`);
@@ -580,8 +618,8 @@
           <div class="cmp-topo">
             <span class="ver-badge">${esc(v.sigla)}</span>
             <b>${esc(v.nome)}</b>
-            ${texto ? `<button data-ccop="${v.id}" title="Copiar">${ICON.copiar}</button>` : ''}
-            <button data-cler="${v.id}" title="Ler nesta tradução">${ICON.abrir}</button>
+            ${texto ? `<button type="button" data-ccop="${v.id}" title="Copiar" aria-label="Copiar tradução ${esc(v.sigla)}">${ICON.copiar}</button>` : ''}
+            <button type="button" data-cler="${v.id}" title="Ler nesta tradução" aria-label="Ler na tradução ${esc(v.sigla)}">${ICON.abrir}</button>
           </div>
           ${texto ? `<p class="cmp-txt">${esc(texto)}</p>` : `<p class="cmp-txt omit">Versículo omitido nesta tradução.</p>`}
         </div>`).join('')}`;
@@ -604,14 +642,15 @@
     ligarAparencia();
   }
   function blocoAparencia(compacto) {
+    const H = compacto ? 'h3' : 'h2';
     return `
-      <div class="grupo"><h3>Fundo</h3><div class="amostras com-nome">${FUNDOS.map(f => `<button class="amostra ${cfg.fundo === f.id ? 'ativa' : ''}" data-fundo="${f.id}" style="background:${f.f};color:${f.t}">Aa<small>${f.nome}</small></button>`).join('')}</div></div>
-      <div class="grupo"><h3>Cor do tema</h3><div class="cores">${ACENTOS.map(a => `<button class="cor ${cfg.acento === a.c ? 'ativa' : ''}" data-acento="${a.c}" title="${a.nome}" style="background:${a.c}"></button>`).join('')}</div></div>
-      <div class="grupo"><h3>Cor das letras</h3><div class="cores">${CORES_TEXTO.map(c => c === 'auto' ? `<button class="cor auto ${cfg.textoCor === 'auto' ? 'ativa' : ''}" data-texto="auto">auto</button>` : `<button class="cor ${cfg.textoCor === c ? 'ativa' : ''}" data-texto="${c}" style="background:${c}"></button>`).join('')}</div></div>
-      <div class="grupo"><h3>Letra</h3>
-        <div class="segmentos" style="margin:0 0 10px">${FONTES.map(f => `<button data-fonte="${f.id}" class="${cfg.fonte === f.id ? 'ativo' : ''}" style="font-family:${f.css.replace(/"/g, "'")}">${f.nome}</button>`).join('')}</div>
-        <div class="linha-ajuste"><div><b>Tamanho</b><input type="range" id="fs" min="14" max="30" step="1" value="${cfg.fs}"></div></div>
-        <div class="linha-ajuste"><div><b>Espaço entre linhas</b><input type="range" id="lh" min="1.4" max="2.2" step="0.05" value="${cfg.lh}"></div></div>
+      <div class="grupo"><${H}>Fundo</${H}><div class="amostras com-nome">${FUNDOS.map(f => `<button type="button" class="amostra ${cfg.fundo === f.id ? 'ativa' : ''}" data-fundo="${f.id}" style="background:${f.f};color:${f.t}">Aa<small>${f.nome}</small></button>`).join('')}</div></div>
+      <div class="grupo"><${H}>Cor do tema</${H}><div class="cores">${ACENTOS.map(a => `<button type="button" class="cor ${cfg.acento === a.c ? 'ativa' : ''}" data-acento="${a.c}" title="${a.nome}" aria-label="Cor do tema: ${a.nome}" style="background:${a.c}"></button>`).join('')}</div></div>
+      <div class="grupo"><${H}>Cor das letras</${H}><div class="cores">${CORES_TEXTO.map(c => c === 'auto' ? `<button type="button" class="cor auto ${cfg.textoCor === 'auto' ? 'ativa' : ''}" data-texto="auto">auto</button>` : `<button type="button" class="cor ${cfg.textoCor === c ? 'ativa' : ''}" data-texto="${c}" aria-label="Cor das letras ${c}" style="background:${c}"></button>`).join('')}</div></div>
+      <div class="grupo"><${H}>Letra</${H}>
+        <div class="segmentos" style="margin:0 0 10px">${FONTES.map(f => `<button type="button" data-fonte="${f.id}" class="${cfg.fonte === f.id ? 'ativo' : ''}" style="font-family:${f.css.replace(/"/g, "'")}">${f.nome}</button>`).join('')}</div>
+        <div class="linha-ajuste"><div><label for="fs">Tamanho</label><input type="range" id="fs" min="14" max="30" step="1" value="${cfg.fs}"></div></div>
+        <div class="linha-ajuste"><div><label for="lh">Espaço entre linhas</label><input type="range" id="lh" min="1.4" max="2.2" step="0.05" value="${cfg.lh}"></div></div>
         ${compacto ? '' : `<p class="amostra-texto">Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.</p>`}
       </div>`;
   }
@@ -677,18 +716,18 @@
       const nomes = ['Velho Testamento', 'Novo Testamento', 'Salmos', 'Provérbios'];
       arc[d].forEach((ps, i) => {
         const bk = IDX[ps.ref.split(' ')[0]];
-        corpo += `<div class="trecho-titulo">${nomes[i]}</div><div class="trecho-ref">${esc(ps.ref)}</div>${ps.t ? `<p class="sobrescrito">${html(ps.t)}</p>` : ''}<div class="bloco">`;
-        ps.v.forEach(([c, v, t], k) => { if (k && v === 1) corpo += `<div class="estrofe">Capítulo ${c}</div>`; corpo += versoHtml(bk, c, v, t, 'arc'); });
+        corpo += `<h2 class="trecho-titulo">${nomes[i]}</h2><div class="trecho-ref">${esc(ps.ref)}</div>${ps.t ? `<p class="sobrescrito">${html(ps.t)}</p>` : ''}<div class="bloco">`;
+        ps.v.forEach(([c, v, t], k) => { if (k && v === 1) corpo += `<h3 class="estrofe">Capítulo ${c}</h3>`; corpo += versoHtml(bk, c, v, t, 'arc'); });
         corpo += '</div>';
       });
     } else {
       for (const [nome, r] of blocos) {
         const [b, c1, v1, c2, v2] = r; const dados = await carregar(b);
-        corpo += `<div class="trecho-titulo">${nome}</div><div class="trecho-ref">${faixaTexto(r)}</div>`;
+        corpo += `<h2 class="trecho-titulo">${nome}</h2><div class="trecho-ref">${faixaTexto(r)}</div>`;
         for (let c = c1; c <= c2; c++) {
           const cap = dados[c - 1];
           const de = c === c1 ? v1 : 1, ate = c === c2 ? v2 : cap.v.length;
-          if (c !== c1 || c1 !== c2) corpo += `<div class="estrofe">${esc(INDICE[b].n)} ${c}</div>`;
+          if (c !== c1 || c1 !== c2) corpo += `<h3 class="estrofe">${esc(INDICE[b].n)} ${c}</h3>`;
           if (de === 1 && cap.t) corpo += `<p class="sobrescrito">${esc(cap.t)}</p>`;
           corpo += `<div class="bloco">${versosHtml(b, c, cap, de, ate, '')}</div>`;
         }
@@ -696,9 +735,9 @@
     }
     const dt = dataDoDia(d);
     pintar(`
-      <div class="leitor-topo"><button class="icone-btn" id="volta">${ICON.voltar}</button>
-        <div class="titulo">Dia ${d}<small>${dt.getDate()} de ${MESES[dt.getMonth()]}</small></div>
-        <button class="icone-btn" id="aa">${ICON.aa}</button></div>
+      <div class="leitor-topo"><button type="button" class="icone-btn" id="volta" aria-label="Voltar para o plano">${ICON.voltar}</button>
+        <h1 class="titulo">Dia ${d}<small>${dt.getDate()} de ${MESES[dt.getMonth()]}</small></h1>
+        <button type="button" class="icone-btn" id="aa" aria-label="Aparência da leitura">${ICON.aa}</button></div>
       <article class="texto" id="texto">
         ${temArc ? `<div class="segmentos" style="margin:12px 0 0"><button data-tr="arc" class="${trad === 'arc' ? 'ativo' : ''}">ARC · Bíblia 365</button><button data-tr="lds" class="${trad !== 'arc' ? 'ativo' : ''}">Almeida 1914</button></div>
         <p class="nota-traducao">${trad === 'arc' ? 'Texto do PDF “Bíblia 365” (Almeida Revista e Corrigida, 4ª edição), conferido palavra por palavra. Este PDF traz os dias 1 a 6.' : 'Texto da Bíblia Sagrada completa (Almeida Revista e Corrigida de 1914, revisada).'}</p>` : ''}
@@ -727,15 +766,15 @@
     const ordem = (a, b) => (INDICE[a.b] ? a.b : 99) - (INDICE[b.b] ? b.b : 99) || a.c - b.c || (a.v || (a.vs || [0])[0]) - (b.v || (b.vs || [0])[0]);
     if (abaEstudo === 'notas') {
       const lista = Object.entries(notas).map(([id, n]) => Object.assign({ id }, n)).sort(ordem);
-      h += lista.length ? lista.map(n => `<div class="item-estudo"><div class="ref"><span>${esc(n.ref)}</span><span class="mini"><button data-edit="${esc(n.id)}">${ICON.lapis}</button><button data-ir="${n.b}|${n.c}|${n.vs[0]}">${ICON.abrir}</button></span></div>
+      h += lista.length ? lista.map(n => `<div class="item-estudo"><div class="ref"><span>${esc(n.ref)}</span><span class="mini"><button type="button" data-edit="${esc(n.id)}" aria-label="Editar anotação de ${esc(n.ref)}">${ICON.lapis}</button><button type="button" data-ir="${n.b}|${n.c}|${n.vs[0]}" aria-label="Abrir ${esc(n.ref)} na leitura">${ICON.abrir}</button></span></div>
         <div class="vtxt">${esc(n.t)}</div><div class="ntxt">${esc(n.nota)}</div><div class="data">${dataBR(n.ed || n.ts)}</div></div>`).join('')
         : `<div class="vazio">${ICON.lapis}<br>Toque em um versículo durante a leitura e escolha <b>Anotar</b> para escrever sua reflexão. Suas anotações formam o seu estudo bíblico aqui.</div>`;
     } else if (abaEstudo === 'favs') {
       const lista = Object.entries(favs).map(([k, f]) => Object.assign({ k }, f)).sort(ordem);
-      h += lista.length ? lista.map(f => `<div class="item-estudo"><div class="ref"><span>${esc(f.ref)}</span><span class="mini"><button data-pub="${esc(f.k)}">${ICON.estrela}</button><button data-ir="${f.b}|${f.c}|${f.v}">${ICON.abrir}</button><button data-desfav="${esc(f.k)}">${ICON.lixo}</button></span></div><div class="vtxt">${esc(f.t)}</div></div>`).join('')
+      h += lista.length ? lista.map(f => `<div class="item-estudo"><div class="ref"><span>${esc(f.ref)}</span><span class="mini"><button type="button" data-pub="${esc(f.k)}" aria-label="Publicar ${esc(f.ref)}">${ICON.estrela}</button><button type="button" data-ir="${f.b}|${f.c}|${f.v}" aria-label="Abrir ${esc(f.ref)} na leitura">${ICON.abrir}</button><button type="button" data-desfav="${esc(f.k)}" aria-label="Remover ${esc(f.ref)} dos favoritos">${ICON.lixo}</button></span></div><div class="vtxt">${esc(f.t)}</div></div>`).join('')
         : `<div class="vazio">${ICON.coracao}<br>Toque em um versículo e escolha <b>Favoritar</b> para guardar as palavras que tocam seu coração.</div>`;
     } else {
-      h += marcadores.length ? marcadores.map((m, i) => `<div class="item-estudo"><div class="ref"><span>${ICON.fitaCheia} ${esc(INDICE[m.b].n)} ${m.c}:${m.v}</span><span class="mini"><button data-ir="${m.b}|${m.c}|${m.v}">${ICON.abrir}</button><button data-desmarc="${i}">${ICON.lixo}</button></span></div><div class="data">Marcado em ${dataBR(m.ts)}</div></div>`).join('')
+      h += marcadores.length ? marcadores.map((m, i) => `<div class="item-estudo"><div class="ref"><span>${ICON.fitaCheia} ${esc(INDICE[m.b].n)} ${m.c}:${m.v}</span><span class="mini"><button type="button" data-ir="${m.b}|${m.c}|${m.v}" aria-label="Abrir marcador em ${esc(INDICE[m.b].n)} ${m.c}:${m.v}">${ICON.abrir}</button><button type="button" data-desmarc="${i}" aria-label="Remover marcador">${ICON.lixo}</button></span></div><div class="data">Marcado em ${dataBR(m.ts)}</div></div>`).join('')
         : `<div class="vazio">${ICON.fita}<br>Na leitura, toque na fita no alto da página para marcar onde você está. O app também lembra sozinho onde você parou.</div>`;
     }
     pintar(h);
@@ -751,23 +790,23 @@
   function telaAjustes() {
     const verAtual = versaoObj();
     pintar(`<div class="topo"><h1>Ajustes<span class="sub">Deixe a leitura do seu jeito</span></h1></div>
-      <div class="grupo"><h3>Tradução da Bíblia</h3>
+      <div class="grupo"><h2>Tradução da Bíblia</h2>
         <button class="linha-ajuste" id="ajVer" style="width:100%;text-align:left">
           <span class="ver-badge">${esc(verAtual.sigla)}</span>
           <div><b>${esc(verAtual.nome)}</b><small>${LISTA_VERSOES.length} traduções disponíveis (Português e Inglês) · toque para trocar</small></div>
           ${ICON.prox}
         </button>
       </div>
-      <div class="grupo"><h3>Palavras do dia</h3>
-        <div class="linha-ajuste"><span style="color:var(--acento)">${ICON.sino}</span><div><b>Um versículo a cada 3 horas</b><small>Uma palavra de Jesus e das Escrituras para te acolher ao longo do dia</small></div><button class="chave ${cfg.palavras ? 'on' : ''}" id="chPal"></button></div>
-        <div class="linha-ajuste"><div><b>Silêncio à noite</b><small>Sem avisos entre 22h e 6h (palavras às 6h, 9h, 12h, 15h, 18h e 21h)</small></div><button class="chave ${cfg.silencio ? 'on' : ''}" id="chSil"></button></div>
+      <div class="grupo"><h2>Palavras do dia</h2>
+        <div class="linha-ajuste"><span style="color:var(--acento)">${ICON.sino}</span><div><b>Um versículo a cada 3 horas</b><small>Uma palavra de Jesus e das Escrituras para te acolher ao longo do dia</small></div><button type="button" role="switch" aria-checked="${!!cfg.palavras}" aria-label="Um versículo a cada 3 horas" class="chave ${cfg.palavras ? 'on' : ''}" id="chPal"></button></div>
+        <div class="linha-ajuste"><div><b>Silêncio à noite</b><small>Sem avisos entre 22h e 6h (palavras às 6h, 9h, 12h, 15h, 18h e 21h)</small></div><button type="button" role="switch" aria-checked="${!!cfg.silencio}" aria-label="Silêncio à noite" class="chave ${cfg.silencio ? 'on' : ''}" id="chSil"></button></div>
         <button class="botao-grande claro" id="testar">${ICON.sino} Receber uma palavra agora</button>
       </div>
       ${blocoAparencia(false)}
-      <div class="grupo"><h3>Seus dados</h3>
+      <div class="grupo"><h2>Seus dados</h2>
         <div class="duas"><button class="botao-grande claro" id="exp">${ICON.enviar} Guardar cópia</button><button class="botao-grande claro" id="imp">${ICON.abrir} Restaurar</button></div>
         <p class="creditos">A cópia reúne favoritos, anotações, marcadores e progresso. Guarde-a no Drive ou envie para você mesmo.</p></div>
-      <div class="grupo"><h3>Sobre</h3><p class="creditos">
+      <div class="grupo"><h2>Sobre</h2><p class="creditos">
         Texto principal: <b>Bíblia Sagrada</b>, Almeida Revista e Corrigida de 1914 revisada — © 2015 Intellectual Reserve, Inc. (transcrita fielmente do PDF do usuário, sem alterações).<br>
         Traduções adicionais em licença aberta / domínio público (via eBible.org): <b>Bíblia Livre (BLT)</b> (CC BY 3.0), <b>Nova Bíblia Viva 2007 (ONBV)</b> (Biblica® Open, CC BY-SA 4.0), <b>KJV</b>, <b>BSB</b> (CC0), <b>WEB</b>, <b>ASV (1901)</b>, <b>YLT98</b> e <b>RV (1885)</b>.<br>
         Plano “Bíblia em um ano” organizado como a <b>Bíblia 365</b> (Editora Mundo Cristão). Dias 1 a 6 com o texto ARC 4ª edição — © 2009 Sociedade Bíblica do Brasil.<br>
@@ -785,8 +824,16 @@
     $('#imp').onclick = () => {
       const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json,text/plain';
       inp.onchange = () => { const f = inp.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => {
-        try { const d = JSON.parse(r.result); if (d.app !== 'biblia-sagrada') throw 0;
-          cfg = Object.assign({}, cfgPadrao, d.config); lidos = new Set(d.lidos); diasFeitos = new Set(d.plano); favs = d.favs || {}; notas = d.notas || {}; marcadores = d.marcadores || [];
+        try { const d = JSON.parse(r.result); if (!d || typeof d !== 'object' || d.app !== 'biblia-sagrada') throw 0;
+          const limparMapa = o => (o && typeof o === 'object' && !Array.isArray(o))
+            ? Object.fromEntries(Object.entries(o).filter(([k]) => k !== '__proto__' && k !== 'constructor' && k !== 'prototype'))
+            : {};
+          const cfgSeg = limparMapa(d.config);
+          cfg = Object.assign({}, cfgPadrao, cfgSeg);
+          lidos = new Set(Array.isArray(d.lidos) ? d.lidos.filter(x => typeof x === 'string') : []);
+          diasFeitos = new Set(Array.isArray(d.plano) ? d.plano.filter(x => Number.isInteger(x)) : []);
+          favs = limparMapa(d.favs); notas = limparMapa(d.notas);
+          marcadores = Array.isArray(d.marcadores) ? d.marcadores.filter(m => m && Number.isInteger(m.b) && Number.isInteger(m.c)) : [];
           salvarCfg(); salvar.lidos(); salvar.plano(); salvar.favs(); salvar.notas(); salvar.marcadores(); aplicarTema(); telaAjustes(); aviso('Cópia restaurada');
         } catch (e) { aviso('Arquivo não reconhecido'); } }; r.readAsText(f); };
       inp.click();

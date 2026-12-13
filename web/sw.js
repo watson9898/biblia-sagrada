@@ -1,5 +1,5 @@
 // Cache do app: abre rapido e funciona 100% sem internet (Android, iPhone e computador).
-const VERSION = 'biblia-v2';
+const VERSION = 'biblia-v3';
 const SHELL = [
   './',
   'index.html',
